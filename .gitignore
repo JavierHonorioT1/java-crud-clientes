@@ -1,0 +1,13 @@
+# Archivos compilados de Java
+*.class
+bin/
+
+# Archivos temporales de Eclipse
+.metadata/
+
+# Archivos de registro
+*.log
+
+# Archivos del sistema operativo
+Thumbs.db
+.DS_Store
