@@ -6,36 +6,43 @@ import servicio.GestorCliente;
 
 public class Menu {
 	private final Scanner teclado = new Scanner(System.in);
-	private final GestorCliente gestor = new GestorCliente(teclado);
+
+	private final GestorCliente gestor = new GestorCliente();
+
+	private final VistaCliente vistaCliente = new VistaCliente(teclado);
 
 	public void mostrarMenu() {
-		elegirOpcion();
+	    try {
+	        elegirOpcion();
+	    } finally {
+	        teclado.close();
+	    }
 	}
 
 	private void elegirOpcion() {
 		while (true) {
 			listadoMenu();
-			int opcion = gestor.opcion();
+			int opcion = vistaCliente.opcion();
 
 			switch (opcion) {
 			case 1:
-				gestor.registrarCliente();
+				vistaCliente.registrarCliente(gestor);
 				break;
 
 			case 2:
-				gestor.consultarClientes();
+				vistaCliente.consultarClientes(gestor);
 				break;
 
 			case 3:
-				gestor.buscarCliente();
+				vistaCliente.buscarCliente(gestor);
 				break;
 
 			case 4:
-				gestor.modificarCliente();
+				vistaCliente.modificarCliente(gestor);
 				break;
 
 			case 5:
-				gestor.eliminarCliente();
+				vistaCliente.eliminarCliente(gestor);
 				break;
 
 			case 6:

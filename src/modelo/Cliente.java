@@ -97,7 +97,7 @@ public class Cliente {
 		correo = correo.trim();
 
 		if (correo.length() > 254) {
-			throw new IllegalArgumentException("El correo no puede superar los 60 caracteres");
+			throw new IllegalArgumentException("El correo no puede superar los 254 caracteres");
 		}
 
 		String expresion = "[a-zA-Z0-9_%+-]+" + "(\\.[a-zA-Z0-9_%+-]+)*" + "@"
@@ -109,7 +109,7 @@ public class Cliente {
 		}
 
 		if (correo.indexOf('@') > 64) {
-			throw new IllegalArgumentException("La parte anterior al @ no puede superar los 30 caracteres");
+			throw new IllegalArgumentException("La parte anterior al @ no puede superar los 64 caracteres");
 		}
 	}
 
