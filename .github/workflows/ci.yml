@@ -23,14 +23,14 @@ jobs:
 
       - name: Guardar reporte de Surefire
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: reporte-surefire
           path: target/surefire-reports/
 
       - name: Guardar reporte de JaCoCo
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: reporte-jacoco
           path: target/site/jacoco/
