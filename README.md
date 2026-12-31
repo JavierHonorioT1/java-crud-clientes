@@ -1,8 +1,9 @@
-
 # Sistema de Gestión de Clientes - Java
 
 ![Java](https://img.shields.io/badge/Java-21-orange)
-![Version](https://img.shields.io/badge/Version-1.2.0-blue)
+![Version](https://img.shields.io/badge/Version-1.3.0-blue)
+![Maven](https://img.shields.io/badge/Maven-build-blue)
+![CI](https://github.com/JavierHonorioT1/java-crud-clientes/actions/workflows/ci.yml/badge.svg?branch=main)
 ![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-green)
 ![JUnit](https://img.shields.io/badge/JUnit-5-green)
 ![Pruebas](https://img.shields.io/badge/Pruebas-132%2F132-brightgreen)
@@ -10,11 +11,11 @@
 
 ## Descripción
 
-Aplicación de consola desarrollada en Java para administrar clientes mediante operaciones CRUD, aplicando programación orientada a objetos, validación de datos, manejo de excepciones, programación defensiva, separación de responsabilidades y pruebas unitarias automatizadas.
+Aplicación de consola desarrollada en Java para administrar clientes mediante operaciones CRUD, aplicando programación orientada a objetos, validación de datos, manejo de excepciones, programación defensiva, separación de responsabilidades, pruebas unitarias automatizadas e integración continua.
 
 ## Objetivo
 
-Desarrollar un sistema funcional que permita fortalecer los conocimientos de Java, aplicar buenas prácticas de programación, implementar pruebas automatizadas y establecer una base para futuras implementaciones con bases de datos, servicios REST e integración continua.
+Desarrollar un sistema funcional que permita fortalecer los conocimientos de Java, aplicar buenas prácticas de programación, implementar pruebas automatizadas y establecer una base para futuras implementaciones con bases de datos, servicios REST y pruebas de integración.
 
 ## Funcionalidades
 
@@ -40,32 +41,35 @@ Desarrollar un sistema funcional que permita fortalecer los conocimientos de Jav
 - JaCoCo para la medición de cobertura de código.
 - EclEmma para el análisis visual de cobertura en Eclipse.
 - Git y GitHub para el control de versiones.
+- Apache Maven para la gestión de dependencias y construcción.
+- Maven Surefire para la ejecución y reportes de pruebas.
+- GitHub Actions y YAML para integración continua.
 - Markdown para la documentación técnica.
 
 ## Estructura del proyecto
 
 ```text
-Cliente/
+java-crud-clientes/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── src/
-│   ├── app/
-│   │   └── Main.java
-│   ├── modelo/
-│   │   └── Cliente.java
-│   ├── servicio/
-│   │   └── GestorCliente.java
-│   └── vista/
-│       ├── Menu.java
-│       └── VistaCliente.java
-├── test/
-│   ├── modelo/
-│   │   └── ClienteTest.java
-│   └── servicio/
-│       └── GestorClienteTest.java
-├── docs/
-│   └── testing/
-│       ├── PRUEBAS.md
-│       ├── PRUEBAS_UNITARIAS.md
-│       └── evidencias/
+│   ├── main/java/
+│   │   ├── app/Main.java
+│   │   ├── modelo/Cliente.java
+│   │   ├── servicio/GestorCliente.java
+│   │   └── vista/
+│   │       ├── Menu.java
+│   │       └── VistaCliente.java
+│   └── test/java/
+│       ├── modelo/ClienteTest.java
+│       └── servicio/GestorClienteTest.java
+├── docs/testing/
+│   ├── PRUEBAS.md
+│   ├── PRUEBAS_UNITARIAS.md
+│   ├── INTEGRACION_CONTINUA.md
+│   └── evidencias/
+├── pom.xml
 ├── README.md
 └── .gitignore
 ```
@@ -124,6 +128,14 @@ Las pruebas automatizadas se mantienen separadas del código fuente de la aplica
 - Comparación de valores y referencias de objetos.
 - Verificación de la integridad de los datos.
 - Medición de cobertura de instrucciones, ramas y líneas.
+
+### Construcción e integración continua
+
+- Gestión de dependencias y plugins mediante POM.
+- Ciclo de vida de Maven.
+- Workflows, jobs, runners y steps.
+- Reportes automatizados y artefactos descargables.
+- Verificaciones obligatorias y protección de ramas.
 
 ## Validaciones implementadas
 
@@ -197,7 +209,7 @@ Las pruebas incluyen validaciones de atributos, constructores, identificadores a
 | Pruebas fallidas | 0 |
 | Errores | 0 |
 | Porcentaje de aprobación | 100 % |
-| Tiempo de ejecución registrado | 0.35 segundos |
+| Pruebas omitidas | 0 |
 
 **Estado de ejecución: APROBADO.**
 
@@ -205,20 +217,22 @@ Las pruebas incluyen validaciones de atributos, constructores, identificadores a
 
 ### Cobertura de código
 
-La cobertura de código fue medida mediante JaCoCo y EclEmma.
+La cobertura actual se obtiene mediante JaCoCo y Maven. La versión anterior utilizó EclEmma en Eclipse.
 
 | Paquete | Instrucciones | Ramas | Líneas |
 |---|---:|---:|---:|
 | modelo | 100 % | 100 % | 100 % |
 | servicio | 100 % | 100 % | 100 % |
 
-#### Cobertura acumulada dentro del alcance
+#### Cobertura acumulada dentro del alcance (Maven)
 
 | Métrica | Elementos cubiertos | Cobertura |
 |---|---:|---:|
 | Instruction Coverage | 347/347 | 100 % |
 | Branch Coverage | 40/40 | 100 % |
-| Line Coverage | 102/102 | 100 % |
+| Line Coverage | 103/103 | 100 % |
+
+La cobertura general del código de producción es 36.26 % de instrucciones, 37.74 % de ramas y 33.44 % de líneas.
 
 El 100 % de cobertura corresponde exclusivamente a los paquetes modelo y servicio.
 
@@ -228,34 +242,57 @@ El porcentaje de aprobación y la cobertura obtenida no garantizan la ausencia d
 
 **[Consultar informe de pruebas unitarias, cobertura y evidencias](docs/testing/PRUEBAS_UNITARIAS.md)**
 
+## Integración continua
+
+El workflow `.github/workflows/ci.yml` ejecuta automáticamente `mvn -B clean verify` mediante GitHub Actions ante eventos `push` y `pull_request`, utilizando Java 21 en un runner Ubuntu.
+
+Los reportes Surefire y JaCoCo se publican como artefactos descargables cuando están disponibles.
+
+La rama `main` exige Pull Requests y verificaciones exitosas del job `build`. Se comprobó el bloqueo del merge mediante una prueba intencionalmente fallida y su desbloqueo tras restaurarla.
+
+![Workflow exitoso](docs/testing/evidencias/EV-015-WorkflowExitoso.png)
+
+**[Consultar informe de integración continua y evidencias](docs/testing/INTEGRACION_CONTINUA.md)**
+
 ## Instrucciones de ejecución
 
-### Ejecutar la aplicación
+### Requisitos
 
-1. Contar con Java JDK 21.
-2. Descargar o clonar el repositorio.
-3. Importar el proyecto en Eclipse IDE.
-4. Abrir la clase Main.java del paquete app.
-5. Ejecutar como Java Application.
+- Java JDK 21.
+- Apache Maven.
+- Git (para clonar el repositorio).
+- Eclipse IDE (opcional).
 
-### Ejecutar las pruebas unitarias
+### Clonar y ejecutar la aplicación
 
-1. Importar el proyecto en Eclipse IDE.
-2. Verificar que JUnit 5 esté configurado en Java Build Path.
-3. Localizar la carpeta test en Project Explorer.
-4. Hacer clic derecho sobre la carpeta test.
-5. Seleccionar Run As > JUnit Test.
-6. Consultar los resultados en el panel JUnit.
+```bash
+git clone https://github.com/JavierHonorioT1/java-crud-clientes.git
+cd java-crud-clientes
+mvn -B compile
+java -cp target/classes app.Main
+```
 
-### Medir la cobertura de código
+En Eclipse, importar como Existing Maven Projects, seleccionar el proyecto y ejecutar `app.Main` como Java Application.
 
-1. Verificar que EclEmma esté instalado en Eclipse.
-2. Hacer clic derecho sobre la carpeta test.
-3. Seleccionar Coverage As > JUnit Test.
-4. Abrir el panel Coverage.
-5. Desplegar la carpeta src.
-6. Consultar la cobertura de los paquetes modelo y servicio.
-7. Seleccionar Instruction Counters, Branch Counters o Line Counters según la métrica requerida.
+### Ejecutar pruebas unitarias
+
+```bash
+mvn -B clean test
+```
+
+### Construir y generar cobertura
+
+```bash
+mvn -B clean verify
+```
+
+Reportes generados:
+
+- `target/surefire-reports/`: resultados TXT y XML.
+- `target/site/jacoco/index.html`: reporte HTML de cobertura.
+- `target/`: JAR generado durante package.
+
+En Eclipse también es posible ejecutar JUnit y, si EclEmma está instalado, medir cobertura desde `src/test/java` mediante Coverage As > JUnit Test.
 
 ## Limitaciones actuales
 
@@ -268,20 +305,29 @@ El porcentaje de aprobación y la cobertura obtenida no garantizan la ausencia d
 - Las pruebas unitarias automatizadas se limitan a los paquetes modelo y servicio.
 - No cuenta con pruebas automatizadas de la interfaz de consola.
 - No cuenta con pruebas de integración.
-- La ejecución de pruebas todavía no está integrada en un proceso de integración continua.
+- No se exige un porcentaje mínimo de cobertura.
+- No se ha implementado despliegue continuo (CD).
 
 ## Mejoras futuras
 
-- Incorporación de Maven para la gestión de dependencias y construcción del proyecto.
 - Implementación de Mockito cuando existan dependencias que requieran simulación.
-- Automatización de pruebas mediante GitHub Actions.
-- Generación automatizada de reportes de cobertura.
 - Persistencia de datos con PostgreSQL y JDBC.
 - Desarrollo de una API REST con Spring Boot.
 - Automatización de pruebas de servicios REST.
 - Implementación de pruebas de integración.
 
 ## Historial de versiones
+
+### v1.3.0 - Maven e integración continua
+
+- Migración a la estructura estándar de Maven.
+- Configuración de dependencias y plugins mediante pom.xml.
+- Ejecución de las 132 pruebas mediante Maven y GitHub Actions.
+- Generación automática de reportes Surefire y JaCoCo.
+- Publicación de artefactos de ejecución.
+- Protección de main mediante ruleset y verificaciones obligatorias.
+- Validación del bloqueo y desbloqueo del merge.
+- Documentación técnica y evidencias de integración continua.
 
 ### v1.2.0 - Automatización de pruebas unitarias
 
