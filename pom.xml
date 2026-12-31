@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.javieravila</groupId>
 	<artifactId>java-crud-clientes</artifactId>
-	<version>1.3.0-SNAPSHOT</version>
+	<version>1.3.0</version>
 	<name>Sistema de Gestión de Clientes</name>
 	<description>Sistema CRUD de clientes desarrollado en Java 21 con pruebas
 		automatizadas mediante JUnit 5.</description>
