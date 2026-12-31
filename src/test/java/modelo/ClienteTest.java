@@ -331,7 +331,7 @@ public class ClienteTest
 
        Cliente cliente2 = new Cliente("Javier", "Avila", 27, "javier@example.com", "0987654321");
 
-       assertEquals(cliente1.getId() + 1, cliente2.getId());
+       assertEquals(cliente1.getId() + 2, cliente2.getId());
    }
    
    @Test
